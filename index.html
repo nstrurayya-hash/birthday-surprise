@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#0f0f0f,#1a1a2e,#16213e,#0f3460);
+  background-size:600% 600%;
+  animation:aurora 20s ease infinite;
+  color:#eee;
+  overflow:hidden;
+}
+@keyframes aurora {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* LOGIN SCREEN */
+#loginScreen {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at center,#0f0f0f,#1a1a2e,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:10;
+  transition:opacity 1s ease;
+}
+.login-box {
+  background:rgba(30,30,50,0.8);
+  padding:40px;
+  border-radius:20px;
+  backdrop-filter:blur(15px);
+  text-align:center;
+  color:#eee;
+  animation:boxGlow 4s infinite alternate;
+}
+@keyframes boxGlow {
+  from { box-shadow:0 0 20px rgba(255,255,255,0.2); }
+  to { box-shadow:0 0 40px rgba(138,43,226,0.6); }
+}
+input {
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+  margin-top:10px;
+}
+button {
+  margin-top:15px;
+  padding:10px 20px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+  background:linear-gradient(45deg,#ffd700,#ffb6c1);
+  color:#222;
+  animation:glowPulse 2s infinite alternate;
+}
+button:hover {transform:scale(1.05);}
+@keyframes glowPulse {
+  from { box-shadow:0 0 10px rgba(255,215,0,0.6); }
+  to { box-shadow:0 0 25px rgba(255,182,193,0.9); }
+}
+
+/* MAIN CONTENT */
+#mainContent {
+  display:none;
+  text-align:center;
+  padding-top:100px;
+  animation:fadeIn 2s ease;
+}
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  background:linear-gradient(45deg,#ffd700,#87cefa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:pulseGlow 4s infinite alternate;
+}
+@keyframes pulseGlow {
+  from{ text-shadow:0 0 20px #ffd700;}
+  to{ text-shadow:0 0 40px #87cefa;}
+}
+.message {
+  max-width:520px;
+  margin:20px auto;
+  font-size:16px;
+  line-height:1.6;
+  color:#ddd;
+  min-height:150px;
+}
+
+/* Quotes & Greetings */
+#quotes, #greetings {
+  margin-top:20px;
+  font-size:18px;
+  color:#eee;
+  opacity:0;
+  transition:opacity 2s ease;
+}
+
+/* HEART */
+.heart {
+  position:fixed;
+  color:#ff69b4;
+  font-size:20px;
+  animation:floatUp 2s linear forwards;
+}
+@keyframes floatUp {
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-200px);opacity:0;}
+}
+
+/* Confetti */
+.confetti {
+  position:fixed;
+  font-size:16px;
+  animation:fall linear forwards;
+}
+@keyframes fall { to{transform:translateY(100vh);opacity:0;} }
+
+/* Shooting star */
+.shooting-star{
+  position:fixed;
+  top:-20px;
+  width:3px;
+  height:100px;
+  background:linear-gradient(white, transparent);
+  opacity:0.9;
+  transform:rotate(45deg);
+  pointer-events:none;
+  z-index:1;
+  animation:shoot 2.8s linear;
+}
+@keyframes shoot{
+  0%{ transform:translate(0,0) rotate(45deg); opacity:1;}
+  100%{ transform:translate(-1000px,1000px) rotate(45deg); opacity:0;}
+}
+
+/* FOTO MELAYANG */
+.foto {
+  width:85px;
+  height:85px;
+  object-fit:cover;
+  border-radius:20px;
+  position:absolute;
+  box-shadow:0 0 25px rgba(255,215,0,0.6);
+  animation:melayang 8s ease-in-out infinite alternate;
+  z-index:0; /* ubah dari 1 ke 0 supaya tidak menutupi teks */
+  transition:0.3s;
+}
+	.foto:hover{ transform:scale(1.1); box-shadow:0 0 45px #ffb6c1; }
+@keyframes melayang{
+  0%{ transform:translateY(0px) rotate(-5deg); }
+  50%{ transform:translateY(-20px) rotate(5deg); }
+  100%{ transform:translateY(0px) rotate(-5deg); }
+}
+
+/* Balon */
+@keyframes rise {
+  0% { transform:translateY(0) translateX(0); }
+  50% { transform:translateY(-55vh) translateX(20px); }
+  100% { transform:translateY(-110vh) translateX(-20px); }
+}
+
+/* CANVAS BACKGROUND */
+#stars, #fireworks, #particles {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+/* Animasi teks I LOVE U SAYANG */
+#loveText {
+  position:fixed;
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:48px;
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(45deg,#ff69b4,#ffd700,#ff69b4);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 20px #ff69b4;
+  opacity:1;
+  z-index:20;
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <h2>Masukkan Password</h2>
+    <p> Tanggal jadian </p>
+    <input type="password" id="passwordInput">
+    <br>
+    <button onclick="checkPassword()">Masuk</button>
+  </div>
+</div>
+
+<div id="mainContent">
+  <h1>Happy Birthday Sayang🎂</h1>
+  <div class="message" id="msgBox"></div>
+  <button onclick="kejutan()">Klik🎁</button>
+  <div id="quotes"></div>
+  <div id="greetings"></div>
+
+<!-- Foto melayang di kiri (5 foto jarang) -->
+<img src="foto1.jpg" class="foto" style="left:4vw; top:5vh;">
+<img src="foto2.jpg" class="foto" style="left:6vw; top:30vh;">
+<img src="foto3.jpg" class="foto" style="left:5vw; top:55vh;">
+<img src="foto2.jpg" class="foto" style="left:5vw; bottom:5vh;">
+
+<!-- Foto melayang di kanan (5 foto jarang) -->
+<img src="foto3.jpg" class="foto" style="right:4vw; top:10vh;">
+<img src="foto1.jpg" class="foto" style="right:6vw; top:35vh;">
+<img src="foto2.jpg" class="foto" style="right:5vw; top:60vh;">
+<img src="foto1.jpg" class="foto" style="right:5vw; bottom:8vh;">
+
+  <!-- Musik -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+<canvas id="particles"></canvas>
+
+<script>
+function checkPassword(){
+  const pw=document.getElementById("passwordInput").value;
+  if(pw==="5823"){ // ganti sesuai tanggal jadian
+    document.getElementById("loginScreen").style.opacity="0";
+    setTimeout(()=>{
+      document.getElementById("loginScreen").style.display="none";
+      document.getElementById("mainContent").style.display="block";
+      startMusic();
+      confetti();
+      startStars();
+      typeWriter();
+      launchFireworks();
+      showQuotes();
+      showGreetings();
+      particleBackground();
+    },800);
+  }else{
+    alert("Password salah");
+  }
+}
+
+function startMusic(){
+  const music=document.getElementById("bgMusic");
+  music.volume = 0;
+  music.play().catch(()=>{ alert("Pastikan musik.mp3 ada di folder yang sama."); });
+  let vol = 0;
+  const fade = setInterval(()=>{
+    if(vol < 0.8){ vol += 0.02; music.volume = vol; }
+    else{ clearInterval(fade); }
+  },200);
+}
+
+function typeWriter(){
+  const text = "Selamat ulang tahun sayang. Semoga abang selalu diberkahi kebahagiaan, kesehatan, dan kesuksesan. Terima kasih sudah tetap mau sama adek cuman adek gaa suka abang sekarang terlalu egois kalo adek marah gaa pun kek dulu abang slalu bujukin sering kali abang diemin adek tapi walopun gitu abang tetap ingat sama adek walaupun udah lama mkasii yaa abang oh yaa satu lagi sekarang mau abang salah atau benar gaa pun abang minta maaf sama adek ,trus adek berharap kedepannya walapun gitu abang tetap semangat kerja untuk nabung juga dan bisa abang buktiin omongan abang itu tergantung sama abang juga gimana adek gaa maksa pun .";
+  let i=0;
+  const speed=50;
+  const box=document.getElementById("msgBox");
+  box.innerHTML="";
+  function typing(){
+    if(i<text.length){
+      box.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+function kejutan(){
+  // hearts
+  for(let i=0;i<15;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=window.innerHeight-100+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }
+  // confetti & balloons
+  confetti();
+  balloons();
+  // fireworks
+  launchFireworks();
+  // teks I LOVE U SAYANG dengan typewriter
+  const love=document.createElement("div");
+  love.id="loveText";
+  document.body.appendChild(love);
+  const text="I LOVE U SAYANG";
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      love.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing,150);
+    }else{
+      setTimeout(()=>love.remove(),3000);
+    }
+  }
+  typing();
+}
+
+function confetti(){
+  for(let i=0;i<20;i++){
+    const piece=document.createElement("div");
+    piece.className="confetti";
+    piece.innerHTML="🎉";
+    piece.style.left=Math.random()*window.innerWidth+"px";
+    piece.style.top="-20px";
+    piece.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(piece);
+    setTimeout(()=>piece.remove(),5000);
+  }
+}
+
+function balloons(){
+  for(let i=0;i<8;i++){
+    const balloon=document.createElement("div");
+    balloon.innerHTML="🎈";
+    balloon.style.position="fixed";
+    balloon.style.left=Math.random()*window.innerWidth+"px";
+    balloon.style.top=window.innerHeight+"px";
+    balloon.style.fontSize="28px";
+    balloon.style.animation=`rise ${5+Math.random()*3}s linear forwards`;
+    document.body.appendChild(balloon);
+    setTimeout(()=>balloon.remove(),8000);
+  }
+}
+
+function startStars(){
+  setInterval(()=>{
+    const star=document.createElement("div");
+    star.className="shooting-star";
+    star.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(star);
+    setTimeout(()=>star.remove(),2800);
+  },3000);
+}
+
+/* Fireworks */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+function random(min,max){ return Math.random()*(max-min)+min; }
+function Firework(){
+  this.x = random(0,canvas.width);
+  this.y = canvas.height;
+  this.color = `hsl(${random(0,360)},100%,50%)`;
+  this.radius = 2;
+  this.vx = random(-2,2);
+  this.vy = random(-7,-4);
+  this.life = 0;
+}
+let fireworks = [];
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  fireworks.forEach((f,i)=>{
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.radius,0,Math.PI*2);
+    ctx.fillStyle=f.color;
+    ctx.fill();
+    f.x+=f.vx;
+    f.y+=f.vy;
+    f.vy+=0.1;
+    f.life++;
+    if(f.life>50){ fireworks.splice(i,1); }
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+function launchFireworks(){ for(let i=0;i<20;i++){ fireworks.push(new Firework()); } }
+
+/* Stars background */
+const starCanvas=document.getElementById("stars");
+const sctx=starCanvas.getContext("2d");
+starCanvas.width=window.innerWidth;
+starCanvas.height=window.innerHeight;
+let stars=[];
+for(let i=0;i<100;i++){ stars.push({x:Math.random()*starCanvas.width,y:Math.random()*starCanvas.height,r:Math.random()*2}); }
+function drawStars(){
+  sctx.clearRect(0,0,starCanvas.width,starCanvas.height);
+  sctx.fillStyle="white";
+  stars.forEach(star=>{
+    sctx.beginPath();
+    sctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    sctx.fill();
+    star.y+=0.2;
+    if(star.y>starCanvas.height) star.y=0;
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* Particle background berkilau */
+const particleCanvas=document.getElementById("particles");
+const pctx=particleCanvas.getContext("2d");
+particleCanvas.width=window.innerWidth;
+particleCanvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<80;i++){
+  particles.push({
+    x:Math.random()*particleCanvas.width,
+    y:Math.random()*particleCanvas.height,
+    r:Math.random()*2,
+    d:Math.random()*0.5+0.2
+  });
+}
+function particleBackground(){
+  function draw(){
+    pctx.clearRect(0,0,particleCanvas.width,particleCanvas.height);
+    particles.forEach(p=>{
+      pctx.beginPath();
+      pctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      pctx.fillStyle="rgba(255,255,255,"+(0.5+Math.random()*0.5)+")";
+      pctx.fill();
+      p.y+=p.d;
+      if(p.y>particleCanvas.height){ p.y=0; p.x=Math.random()*particleCanvas.width; }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* Quotes berganti otomatis */
+const quotesList = [
+  "Trimaksi abang udah mau sejauh ini sama adek",
+  "Walaupun banyak banget rintangan dan cobaan selama ini",
+  "Adek mau trimaksi sama abang karna abang slalu bisa hormatin adek",
+  "Trimakasih untuk cinta dan sayang abang ",
+  "Terima kasih juga udah bisa slalu memperbaiki"
+];
+let qIndex = 0;
+function showQuotes(){
+  const qBox = document.getElementById("quotes");
+  setInterval(()=>{
+    qBox.style.opacity = 0;
+    setTimeout(()=>{
+      qBox.innerHTML = quotesList[qIndex];
+      qBox.style.opacity = 1;
+      qIndex = (qIndex+1) % quotesList.length;
+    },1000);
+  },5000);
+}
+
+/* Greetings berganti otomatis */
+const greetings=[
+  "ADEK KANGEN ABANG YANG DULU",
+  "Semoga sukses selalu ",
+  "Tetap sehat dan bahagia",
+  "selamat menua sayang 🎉"
+];
+let gIndex=0;
+function showGreetings(){
+  const box=document.getElementById("greetings");
+  setInterval(()=>{
+    box.style.opacity=0;
+    setTimeout(()=>{
+      box.innerHTML=greetings[gIndex];
+      box.style.opacity=1;
+      gIndex=(gIndex+1)%greetings.length;
+    },1000);
+  },4000);
+}
+</script>
+
+</body>
+</html>
